@@ -26,8 +26,8 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction != 0.0:
 		velocity.x = direction * speed
-		# کاراکتر رو به سمتِ حرکت بچرخون (چپ/راست) — برای وقتی که اسپرایت واقعی گذاشتیم
-		$Body.scale.x = 1.0 if direction > 0.0 else -1.0
+		# کاراکتر رو به سمتِ حرکت بچرخون (چپ/راست). flip_h تصویر رو آینه‌ای می‌کنه.
+		$Body.flip_h = direction < 0.0
 	else:
 		# اگه دکمه‌ای فشار داده نشده، نرم به سمت صفر کم کن تا بایسته (نه توقفِ ناگهانی)
 		velocity.x = move_toward(velocity.x, 0.0, speed)

@@ -1,0 +1,19 @@
+; Godot Engine 4 project configuration file
+; این فایل قلب پروژه‌ست — Godot از روی همین می‌فهمه پروژه کجاست و از کجا شروع کنه.
+
+config_version=5
+
+[application]
+
+config/name="Blasphemous Fan Game"
+config/description="یک بازی متروید‌وانیا/سولزلایک الهام‌گرفته از Blasphemous"
+run/main_scene="res://scenes/world.tscn"
+config/features=PackedStringArray("4.2", "Forward Plus")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"

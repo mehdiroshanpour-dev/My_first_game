@@ -28,9 +28,14 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * speed
 		# کاراکتر رو به سمتِ حرکت بچرخون (چپ/راست). flip_h تصویر رو آینه‌ای می‌کنه.
 		$Body.flip_h = direction < 0.0
+		# چون داره حرکت می‌کنه، انیمیشن رو پخش کن (اگه از قبل پخش می‌شه، ادامه می‌ده)
+		$Body.play("idle")
 	else:
 		# اگه دکمه‌ای فشار داده نشده، نرم به سمت صفر کم کن تا بایسته (نه توقفِ ناگهانی)
 		velocity.x = move_toward(velocity.x, 0.0, speed)
+		# وایساده: انیمیشن رو متوقف کن و رو فریمِ اول (شماره ۰) ثابت نگه دار
+		$Body.stop()
+		$Body.frame = 0
 
 	# ۴) move_and_slide حرکت رو با در نظر گرفتنِ برخوردها انجام میده. این خط جادوی اصلیه.
 	move_and_slide()
